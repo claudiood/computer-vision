@@ -1,0 +1,144 @@
+{
+  "config_from": "01_baseline/yolo26n",
+  "runs": {
+    "0": "/home/shadeform/computer-vision/detection/results/experiments/01_baseline/yolo26n/s0_f0",
+    "1": "/home/shadeform/computer-vision/detection/results/experiments/07_cv/cv/s0_f1",
+    "2": "/home/shadeform/computer-vision/detection/results/experiments/07_cv/cv/s0_f2"
+  },
+  "overfitting": [
+    {
+      "fold": "0",
+      "train_mAP50": 0.9636449975676075,
+      "val_mAP50": 0.35477135709044166,
+      "gap_mAP50": 0.6088736404771657,
+      "train_mAP50_95": 0.6899242734097063,
+      "val_mAP50_95": 0.17606683636074755,
+      "gap_mAP50_95": 0.5138574370489588
+    },
+    {
+      "fold": "1",
+      "train_mAP50": 0.7379075130350535,
+      "val_mAP50": 0.27192798242480726,
+      "gap_mAP50": 0.4659795306102463,
+      "train_mAP50_95": 0.4306563358617849,
+      "val_mAP50_95": 0.12209179455623467,
+      "gap_mAP50_95": 0.3085645413055502
+    },
+    {
+      "fold": "2",
+      "train_mAP50": 0.9841186308877489,
+      "val_mAP50": 0.4439805199705103,
+      "gap_mAP50": 0.5401381109172385,
+      "train_mAP50_95": 0.7719279414137439,
+      "val_mAP50_95": 0.22533142540199066,
+      "gap_mAP50_95": 0.5465965160117532
+    }
+  ],
+  "folds": [
+    "0",
+    "1",
+    "2"
+  ],
+  "n_folds": 3,
+  "metrics": {
+    "mAP50_95": {
+      "mean": 0.17449668543965766,
+      "std": 0.051637722400666
+    },
+    "mAP50": {
+      "mean": 0.35689328649525304,
+      "std": 0.08604589390132536
+    },
+    "P": {
+      "mean": 0.5088052462582755,
+      "std": 0.10901185341620422
+    },
+    "R": {
+      "mean": 0.3394568175823463,
+      "std": 0.07971188966734717
+    },
+    "F1": {
+      "mean": 0.4017246212417807,
+      "std": 0.08305945988871481
+    },
+    "F1_op": {
+      "mean": 0.3663879650304634,
+      "std": 0.08153749103373734
+    },
+    "best_conf": {
+      "mean": 0.22789456122789456,
+      "std": 0.04979246361558866
+    },
+    "F1__buraco": {
+      "mean": 0.516681658040365,
+      "std": 0.0737467849338326
+    },
+    "F1__rachadura": {
+      "mean": 0.2625586335355627,
+      "std": 0.08058591348430925
+    },
+    "F1__remendo": {
+      "mean": 0.42593357214941446,
+      "std": 0.0994025916267491
+    },
+    "mAP50_95__buraco": {
+      "mean": 0.25145765334564696,
+      "std": 0.055059328294424996
+    },
+    "mAP50_95__rachadura": {
+      "mean": 0.07732204196650318,
+      "std": 0.03880512184533714
+    },
+    "mAP50_95__remendo": {
+      "mean": 0.1947103610068227,
+      "std": 0.0661162329630732
+    },
+    "mAP50__buraco": {
+      "mean": 0.5279262834602169,
+      "std": 0.07040846826434217
+    },
+    "mAP50__rachadura": {
+      "mean": 0.1898623243761839,
+      "std": 0.07937834577179961
+    },
+    "mAP50__remendo": {
+      "mean": 0.3528912516493585,
+      "std": 0.12100621469654432
+    }
+  },
+  "median_best_epoch": 96,
+  "best_conf_median": 0.2022022022022022,
+  "config": {
+    "dataset": "pavement_v3",
+    "model": "yolo26n.pt",
+    "oversample": null,
+    "train": {
+      "epochs": 150,
+      "patience": 25,
+      "imgsz": 960,
+      "batch": 8,
+      "optimizer": "auto",
+      "seed": 0,
+      "deterministic": true,
+      "workers": 10,
+      "cache": "disk",
+      "amp": true,
+      "plots": true,
+      "val": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "scale": 0.5,
+      "translate": 0.1,
+      "degrees": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "mixup": 0.0,
+      "cutmix": 0.0
+    }
+  }
+}

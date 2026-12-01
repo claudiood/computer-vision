@@ -1,0 +1,10 @@
+[
+  {
+    "when": "2026-12-01 04:27:43",
+    "experiment": "08_final",
+    "runs": [
+      "/home/shadeform/computer-vision/detection/results/experiments/08_final/final/s0_f0"
+    ],
+    "report": "/home/shadeform/computer-vision/detection/results/final/08_final_20261201-042733/test_report.md"
+  }
+]
