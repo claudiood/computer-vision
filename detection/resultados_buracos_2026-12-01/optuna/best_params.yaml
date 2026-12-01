@@ -1,0 +1,8 @@
+best_value: 0.23568027341268377
+best_trial: 4
+params:
+  train.optimizer: AdamW
+  train.lr0: 0.00028804169778805515
+  train.lrf: 0.05748924681991978
+  train.box: 7.962072844310212
+  train.cls: 0.35574049526399726

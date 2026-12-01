@@ -1,0 +1,124 @@
+{
+  "config_from": "06b_optuna_best/best_trial",
+  "runs": {
+    "0": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/06b_optuna_best/best_trial/s0_f0",
+    "1": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/07_cv/cv/s0_f1",
+    "2": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/07_cv/cv/s0_f2"
+  },
+  "overfitting": [
+    {
+      "fold": "0",
+      "train_mAP50": 0.890312090517214,
+      "val_mAP50": 0.47449417019083784,
+      "gap_mAP50": 0.4158179203263762,
+      "train_mAP50_95": 0.5870884702773734,
+      "val_mAP50_95": 0.253234482101412,
+      "gap_mAP50_95": 0.33385398817596146
+    },
+    {
+      "fold": "1",
+      "train_mAP50": 0.8699571675559994,
+      "val_mAP50": 0.44265438384230205,
+      "gap_mAP50": 0.42730278371369734,
+      "train_mAP50_95": 0.5584871209044067,
+      "val_mAP50_95": 0.19674701001723935,
+      "gap_mAP50_95": 0.3617401108871673
+    },
+    {
+      "fold": "2",
+      "train_mAP50": 0.6524780894141922,
+      "val_mAP50": 0.5746661202370418,
+      "gap_mAP50": 0.07781196917715039,
+      "train_mAP50_95": 0.37246967718838714,
+      "val_mAP50_95": 0.299356218525763,
+      "gap_mAP50_95": 0.07311345866262414
+    }
+  ],
+  "folds": [
+    "0",
+    "1",
+    "2"
+  ],
+  "n_folds": 3,
+  "metrics": {
+    "mAP50_95": {
+      "mean": 0.24977923688147144,
+      "std": 0.051391793676946726
+    },
+    "mAP50": {
+      "mean": 0.4972715580900606,
+      "std": 0.06889035989252999
+    },
+    "P": {
+      "mean": 0.6655751633277255,
+      "std": 0.11899679125961614
+    },
+    "R": {
+      "mean": 0.44322344322344326,
+      "std": 0.06438972831958592
+    },
+    "F1": {
+      "mean": 0.5268179909540696,
+      "std": 0.051915334240289025
+    },
+    "F1_op": {
+      "mean": 0.5201424342528637,
+      "std": 0.043006522183582155
+    },
+    "best_conf": {
+      "mean": 0.2822822822822823,
+      "std": 0.05457980332418651
+    },
+    "F1__buraco": {
+      "mean": 0.5268179909540696,
+      "std": 0.051915334240289025
+    },
+    "mAP50_95__buraco": {
+      "mean": 0.24977923688147144,
+      "std": 0.051391793676946726
+    },
+    "mAP50__buraco": {
+      "mean": 0.4972715580900606,
+      "std": 0.06889035989252999
+    }
+  },
+  "median_best_epoch": 49,
+  "best_conf_median": 0.29929929929929927,
+  "config": {
+    "dataset": "pavement_v3",
+    "model": "yolo26n.pt",
+    "oversample": null,
+    "train": {
+      "epochs": 150,
+      "patience": 25,
+      "imgsz": 960,
+      "batch": 8,
+      "optimizer": "AdamW",
+      "seed": 0,
+      "deterministic": true,
+      "workers": 10,
+      "cache": "disk",
+      "amp": true,
+      "plots": true,
+      "val": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "scale": 0.5,
+      "translate": 0.1,
+      "degrees": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "mixup": 0.0,
+      "cutmix": 0.0,
+      "lr0": 0.00028804169778805515,
+      "lrf": 0.05748924681991978,
+      "box": 7.962072844310212,
+      "cls": 0.35574049526399726
+    }
+  }
+}
