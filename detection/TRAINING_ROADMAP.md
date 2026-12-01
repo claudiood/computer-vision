@@ -407,3 +407,34 @@ O `evaluate.py` recusa o teste. O teste só é usado pelo `final_test.py`.
 3. Apagar a pasta `results/` e os datasets preparados antigos da máquina de treino (`rm -rf results data/pavement_v3*`), para não misturar com a rodada anterior nem reaproveitar cache com rótulos velhos.
 4. Manter a mesma máquina e as mesmas versões em todos os experimentos.
 5. Rodar `bash tests/smoke_test.sh --quick` uma vez na máquina de treino.
+
+## 12. Variante só buracos (comparação com o modelo de 3 classes)
+
+Objetivo: rodar o **mesmo pipeline** (E1 a E9, mesmos YAMLs) com uma classe só, `buraco`, e comparar com o buraco do modelo de 3 classes.
+
+**Dados.** `dataset/detection_buracos/labels/` é uma cópia das anotações da 2ª rodada (antes da padronização automática) só com as caixas de buraco, renumeradas para a classe 0 (323 caixas em 88 imagens). As imagens não foram copiadas: `configs/dataset_buracos.yaml` lê as mesmas de `dataset/detection/images/`. Imagens sem buraco (inclusive as que só têm rachadura ou remendo) entram como fundo. Para refazer a cópia a partir de outra versão dos rótulos:
+
+```bash
+python scripts/make_single_class.py --src <pasta de rótulos 3 classes> \
+    --dst ../dataset/detection_buracos/labels --keep buraco --overwrite
+```
+
+**Isolamento.** Tudo roda com `PAVEDET_WORKDIR=runs_buracos`: `data/`, `results/` e `splits/` ficam em `detection/runs_buracos/` e não se misturam com o 3 classes (herança, registry e Optuna são separados). `runs_buracos/splits/pavement_v3.csv` é cópia do manifesto do 3 classes, então o teste (25 imagens, 47 buracos) e os folds são exatamente os mesmos. **Não use `--resplit`.**
+
+```bash
+cd detection
+export PAVEDET_WORKDIR=$PWD/runs_buracos
+python scripts/02_prepare_dataset.py --config configs/dataset_buracos.yaml
+python scripts/02_prepare_dataset.py --config configs/dataset_buracos.yaml --preprocess clahe --clahe-clip 1.0
+python scripts/02_prepare_dataset.py --config configs/dataset_buracos.yaml --preprocess clahe --clahe-clip 2.0
+python scripts/03_validate_dataset.py --config configs/dataset_buracos.yaml --ultralytics
+
+# daqui em diante, igual à seção 4 (com o export ativo no mesmo terminal):
+python scripts/run_experiment.py 01_baseline && python scripts/compare.py --experiments 01_baseline
+# ... 02_models, 03_imgsz, 04_clahe, 05_augmentation, 05b_freeze, tune_optuna, 06b_optuna_best, 07_cv + cv_report, 08_final + final_test
+python scripts/export_report.py --out relatorio_buracos_$(date +%F)
+```
+
+Se abrir outro terminal (ou `tmux`), refaça o `export PAVEDET_WORKDIR=...` antes de qualquer comando; sem ele, os scripts gravam no 3 classes.
+
+**Como comparar.** Compare com as linhas `__buraco` do 3 classes (mesmo teste e mesmos folds): `mAP50__buraco`, `mAP50_95__buraco`, `F1__buraco` em `validacao_cruzada/cv_report.md` e `teste_final/test_report.md`. No modelo de 1 classe, mAP50 e F1 gerais já são os do buraco. Referência da 2ª rodada: buraco no teste com mAP50 ≈ 0,50 e F1 ≈ 0,52.
