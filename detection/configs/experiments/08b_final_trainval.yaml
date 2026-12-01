@@ -1,0 +1,19 @@
+# E8b — Modelo final com o protocolo da RODADA 2 (só para comparação justa).
+# Mesma configuração vencedora do E8, mas treinada em TREINO + VALIDAÇÃO juntos,
+# pelo número de épocas da validação cruzada (mediana da melhor época, cv_report),
+# sem early stopping, com 3 seeds. O modelo usado é o last.pt (não há validação
+# independente para escolher o best.pt).
+# Antes: python scripts/cv_report.py   (gera results/cv/cv_summary.json)
+# Teste: python scripts/final_test.py --experiment 08b_final_trainval --confirm --conf cv --rerun
+extends: ../base_train.yaml
+name: 08b_final_trainval
+description: config vencedora em treino+validação (protocolo da rodada 2), 3 seeds, last.pt
+inherit_best: [01_baseline, 02_models, 03_imgsz, 04_clahe, 05_augmentation, 05b_freeze, 06b_optuna_best]
+data: trainval
+folds: [0]
+seeds: [0, 1, 2]
+variants:
+  final_trainval:
+    train:
+      epochs: cv_median
+      patience: 0        # 0 = sem early stopping (a "validação" está dentro do treino)
