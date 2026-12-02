@@ -1,0 +1,20 @@
+[
+  {
+    "when": "2026-12-01 22:48:49",
+    "experiment": "08_final",
+    "runs": [
+      "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08_final/final/s0_f0"
+    ],
+    "report": "/home/shadeform/computer-vision/detection/runs_buracos/results/final/08_final_20261201-224839/test_report.md"
+  },
+  {
+    "when": "2026-12-02 00:03:25",
+    "experiment": "08b_final_trainval",
+    "runs": [
+      "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s0_ftrainval",
+      "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s1_ftrainval",
+      "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s2_ftrainval"
+    ],
+    "report": "/home/shadeform/computer-vision/detection/runs_buracos/results/final/08b_final_trainval_20261202-000306/test_report.md"
+  }
+]

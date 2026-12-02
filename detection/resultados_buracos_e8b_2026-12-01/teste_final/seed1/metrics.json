@@ -1,0 +1,83 @@
+{
+  "P": 0.588169872151228,
+  "R": 0.4897959183673469,
+  "mAP50": 0.48540174621970456,
+  "mAP50_95": 0.22530914730513446,
+  "fitness": 0.22530914730513446,
+  "F1": 0.5344941466977873,
+  "best_conf": 0.15015015015015015,
+  "per_class": {
+    "buraco": {
+      "instances": 49,
+      "P": 0.588169872151228,
+      "R": 0.4897959183673469,
+      "F1": 0.5344941466977873,
+      "mAP50": 0.48540174621970456,
+      "mAP50_95": 0.22530914730513446,
+      "P_op": 0.7058823529411765,
+      "R_op": 0.24489795918367346,
+      "F1_op": 0.36363636363636365,
+      "TP": 12,
+      "FP": 5,
+      "FN": 37
+    }
+  },
+  "speed_ms": {
+    "preprocess": 1.048,
+    "inference": 4.312,
+    "loss": 0.001,
+    "postprocess": 0.932
+  },
+  "P_op": 0.7058823529411765,
+  "R_op": 0.24489795918367346,
+  "F1_op": 0.36363636363636365,
+  "P_op_micro": 0.7058823529411765,
+  "R_op_micro": 0.24489795918367346,
+  "F1_op_micro": 0.36363636363636365,
+  "op_conf": 0.29929929929929927,
+  "confusion_matrix_op": [
+    [
+      12,
+      5
+    ],
+    [
+      37,
+      0
+    ]
+  ],
+  "complexity": {},
+  "weights_size_mb": 5.49,
+  "inference": {
+    "device": "0",
+    "imgsz": 960,
+    "n_images": 25,
+    "batch": 1,
+    "ms_per_image_mean": 19.52,
+    "ms_per_image_p50": 18.81,
+    "ms_per_image_p95": 22.99,
+    "fps": 51.2,
+    "preprocess_ms": 2.5,
+    "inference_ms": 8.86,
+    "postprocess_ms": 0.64
+  },
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "torch": "2.14.1+cu130",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_mem_gb": 50.9,
+    "mps": false,
+    "ultralytics": "8.4.225",
+    "ram_gb": 67.4,
+    "git": {
+      "commit": "89ccb3d",
+      "dirty": true
+    }
+  },
+  "split": "test",
+  "n_images": 25,
+  "weights": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s1_ftrainval/weights/last.pt"
+}

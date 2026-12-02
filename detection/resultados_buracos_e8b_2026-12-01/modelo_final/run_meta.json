@@ -1,0 +1,130 @@
+{
+  "status": "completed",
+  "experiment": "08b_final_trainval",
+  "variant": "final_trainval",
+  "seed": 0,
+  "fold": "trainval",
+  "run_dir": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s0_ftrainval",
+  "config": {
+    "dataset": "pavement_v3",
+    "data": "trainval",
+    "model": "yolo26n.pt",
+    "device": "auto",
+    "selection_metric": "mAP50_95",
+    "op_conf": 0.25,
+    "oversample": null,
+    "train": {
+      "epochs": 49,
+      "patience": 0,
+      "imgsz": 960,
+      "batch": 8,
+      "optimizer": "AdamW",
+      "seed": 0,
+      "deterministic": true,
+      "workers": 10,
+      "cache": "disk",
+      "amp": true,
+      "plots": true,
+      "val": true,
+      "mosaic": 1.0,
+      "close_mosaic": 10,
+      "scale": 0.5,
+      "translate": 0.1,
+      "degrees": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "fliplr": 0.5,
+      "flipud": 0.0,
+      "mixup": 0.0,
+      "cutmix": 0.0,
+      "lr0": 0.00028804169778805515,
+      "lrf": 0.05748924681991978,
+      "box": 7.962072844310212,
+      "cls": 0.35574049526399726
+    },
+    "_inherited": "06b_optuna_best:best_trial"
+  },
+  "data_yaml": "/home/shadeform/computer-vision/detection/runs_buracos/data/pavement_v3/data_trainval.yaml",
+  "device": "0",
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "torch": "2.14.1+cu130",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_mem_gb": 50.9,
+    "mps": false,
+    "ultralytics": "8.4.225",
+    "ram_gb": 67.4,
+    "git": {
+      "commit": "89ccb3d",
+      "dirty": true
+    }
+  },
+  "started": "2026-12-01 23:55:54",
+  "train_time_s": 141.9,
+  "gpu_peak_mb": 2840.5,
+  "epochs_run": 49,
+  "best_epoch": 40,
+  "train_time_csv_s": 127.146,
+  "weights": {
+    "best": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s0_ftrainval/weights/best.pt",
+    "last": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s0_ftrainval/weights/last.pt",
+    "best_size_mb": 5.49
+  },
+  "metrics": {
+    "P": 0.8709306089957884,
+    "R": 0.7142857142857143,
+    "mAP50": 0.8127177855278886,
+    "mAP50_95": 0.4842723634418702,
+    "fitness": 0.4842723634418702,
+    "F1": 0.7848686428513107,
+    "best_conf": 0.25625625625625625,
+    "per_class": {
+      "buraco": {
+        "instances": 91,
+        "P": 0.8709306089957884,
+        "R": 0.7142857142857143,
+        "F1": 0.7848686428513107,
+        "mAP50": 0.8127177855278886,
+        "mAP50_95": 0.4842723634418702,
+        "P_op": 0.8939393939393939,
+        "R_op": 0.6483516483516484,
+        "F1_op": 0.751592356687898,
+        "TP": 59,
+        "FP": 7,
+        "FN": 32
+      }
+    },
+    "speed_ms": {
+      "preprocess": 1.524,
+      "inference": 4.876,
+      "loss": 0.001,
+      "postprocess": 1.464
+    },
+    "P_op": 0.8939393939393939,
+    "R_op": 0.6483516483516484,
+    "F1_op": 0.751592356687898,
+    "P_op_micro": 0.8939393939393939,
+    "R_op_micro": 0.6483516483516484,
+    "F1_op_micro": 0.751592356687898,
+    "op_conf": 0.25,
+    "confusion_matrix_op": [
+      [
+        59,
+        7
+      ],
+      [
+        32,
+        0
+      ]
+    ]
+  },
+  "peak_rss_mb": 5157.8,
+  "finished": "2026-12-01 23:58:21"
+}

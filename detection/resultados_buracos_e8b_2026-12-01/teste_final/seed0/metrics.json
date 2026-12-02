@@ -1,0 +1,83 @@
+{
+  "P": 0.6716932818873242,
+  "R": 0.4177035758269625,
+  "mAP50": 0.48112320421209676,
+  "mAP50_95": 0.2302688335935416,
+  "fitness": 0.2302688335935416,
+  "F1": 0.5150899485646713,
+  "best_conf": 0.10510510510510511,
+  "per_class": {
+    "buraco": {
+      "instances": 49,
+      "P": 0.6716932818873242,
+      "R": 0.4177035758269625,
+      "F1": 0.5150899485646713,
+      "mAP50": 0.48112320421209676,
+      "mAP50_95": 0.2302688335935416,
+      "P_op": 0.8125,
+      "R_op": 0.2653061224489796,
+      "F1_op": 0.39999999999999997,
+      "TP": 13,
+      "FP": 3,
+      "FN": 36
+    }
+  },
+  "speed_ms": {
+    "preprocess": 1.184,
+    "inference": 4.192,
+    "loss": 0.001,
+    "postprocess": 0.811
+  },
+  "P_op": 0.8125,
+  "R_op": 0.2653061224489796,
+  "F1_op": 0.39999999999999997,
+  "P_op_micro": 0.8125,
+  "R_op_micro": 0.2653061224489796,
+  "F1_op_micro": 0.39999999999999997,
+  "op_conf": 0.29929929929929927,
+  "confusion_matrix_op": [
+    [
+      13,
+      3
+    ],
+    [
+      36,
+      0
+    ]
+  ],
+  "complexity": {},
+  "weights_size_mb": 5.49,
+  "inference": {
+    "device": "0",
+    "imgsz": 960,
+    "n_images": 25,
+    "batch": 1,
+    "ms_per_image_mean": 19.96,
+    "ms_per_image_p50": 18.31,
+    "ms_per_image_p95": 23.17,
+    "fps": 50.1,
+    "preprocess_ms": 2.55,
+    "inference_ms": 9.12,
+    "postprocess_ms": 0.6
+  },
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "torch": "2.14.1+cu130",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_mem_gb": 50.9,
+    "mps": false,
+    "ultralytics": "8.4.225",
+    "ram_gb": 67.4,
+    "git": {
+      "commit": "89ccb3d",
+      "dirty": true
+    }
+  },
+  "split": "test",
+  "n_images": 25,
+  "weights": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s0_ftrainval/weights/last.pt"
+}

@@ -1,0 +1,83 @@
+{
+  "P": 0.5161517931063234,
+  "R": 0.40816326530612246,
+  "mAP50": 0.42604425315558453,
+  "mAP50_95": 0.22200568647856098,
+  "fitness": 0.22200568647856098,
+  "F1": 0.45584933265012434,
+  "best_conf": 0.08508508508508508,
+  "per_class": {
+    "buraco": {
+      "instances": 49,
+      "P": 0.5161517931063234,
+      "R": 0.40816326530612246,
+      "F1": 0.45584933265012434,
+      "mAP50": 0.42604425315558453,
+      "mAP50_95": 0.22200568647856098,
+      "P_op": 0.6666666666666666,
+      "R_op": 0.16326530612244897,
+      "F1_op": 0.2622950819672131,
+      "TP": 8,
+      "FP": 4,
+      "FN": 41
+    }
+  },
+  "speed_ms": {
+    "preprocess": 1.114,
+    "inference": 7.386,
+    "loss": 0.001,
+    "postprocess": 2.067
+  },
+  "P_op": 0.6666666666666666,
+  "R_op": 0.16326530612244897,
+  "F1_op": 0.2622950819672131,
+  "P_op_micro": 0.6666666666666666,
+  "R_op_micro": 0.16326530612244897,
+  "F1_op_micro": 0.2622950819672131,
+  "op_conf": 0.29929929929929927,
+  "confusion_matrix_op": [
+    [
+      8,
+      4
+    ],
+    [
+      41,
+      0
+    ]
+  ],
+  "complexity": {},
+  "weights_size_mb": 5.49,
+  "inference": {
+    "device": "0",
+    "imgsz": 960,
+    "n_images": 25,
+    "batch": 1,
+    "ms_per_image_mean": 19.64,
+    "ms_per_image_p50": 19.82,
+    "ms_per_image_p95": 23.29,
+    "fps": 50.9,
+    "preprocess_ms": 2.51,
+    "inference_ms": 8.98,
+    "postprocess_ms": 0.57
+  },
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "torch": "2.14.1+cu130",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_mem_gb": 50.9,
+    "mps": false,
+    "ultralytics": "8.4.225",
+    "ram_gb": 67.4,
+    "git": {
+      "commit": "89ccb3d",
+      "dirty": true
+    }
+  },
+  "split": "test",
+  "n_images": 25,
+  "weights": "/home/shadeform/computer-vision/detection/runs_buracos/results/experiments/08b_final_trainval/final_trainval/s2_ftrainval/weights/last.pt"
+}
